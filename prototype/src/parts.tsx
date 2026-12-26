@@ -33,7 +33,7 @@ export function Brand() {
       <a className="jyn" href={text.homeUrl} aria-label={text.home}>
         <span>&lt;</span>JYN<span>/&gt;</span>
       </a>
-      <span className="kratka">
+      <span className="app-name">
         <Logo />
         Logiclet
       </span>

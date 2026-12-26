@@ -1,100 +1,100 @@
 # Logiclet: plan
 
-Data: 26.12.2026. Status: wersja A zbudowana lokalnie (etapy 1-7), przed publikacją.
+Date: 26 December 2026. Status: version A is built (stages 1-7), waiting for publication.
 
-Folder i przyszłe repo: `jyn-logiclet`, adres: `logiclet.jyn.com.pl`. Seed dnia widać w oknie „Jak grać”, jako smaczek dla technicznych gości.
+Repository: `jyn-logiclet`, address: `logiclet.jyn.com.pl`. The seed of the day is shown in "How to play" as a treat for technical visitors.
 
-## Cel
+## Goal
 
-Aplikacja do portfolio, na którą się wraca. Jedna plansza dziennie, zero backendu, wynik do wklejenia na czacie. Rekruter ma w minutę zobaczyć działającą grę, bez czekania do północy.
+A portfolio app people come back to. One board a day, no backend, a result to paste into a chat. A recruiter should see a working game within a minute, without waiting for midnight.
 
-## Zakres MVP
+## MVP scope
 
-| Obszar     | Co wchodzi                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------------ |
-| Labirynt   | 10×10, trzy klucze w dowolnej kolejności, potem wyjście. Wynik: liczba kroków wobec najkrótszej drogi        |
-| Nonogram   | 10×10, rozwiązywalny samą logiką. Wynik: czas i poprawki                                                     |
-| Sterowanie | strzałki i WASD, Z cofa, R od nowa, H podpowiedź, spacja i X w nonogramie, gesty na telefonie                |
-| Wynik      | „Kopiuj wynik”: tekst z emoji, bez spoilerów                                                                 |
-| Archiwum   | wczorajsza, losowa, kalendarz. Zawsze jako trening                                                           |
-| Stan       | seria, historia dni, statystyki, niedokończona plansza                                                       |
-| Wygląd     | jasny i ciemny motyw (ikona słońca lub księżyca), PL i EN, logo Logicleta i `<JYN/>` z linkiem do jyn.com.pl |
-| PWA        | instalacja i gra offline                                                                                     |
+| Area     | What is included                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| Maze     | 10×10, three keys in any order, then the exit. Score: number of steps against the shortest route             |
+| Nonogram | 10×10, solvable by logic alone. Score: time and corrections                                                  |
+| Controls | arrow keys and WASD, Z undoes, R restarts, H gives a hint, space and X in the nonogram, gestures on a phone  |
+| Result   | "Copy result": text with emoji, no spoilers                                                                  |
+| Archive  | yesterday's board, a random one, a calendar. Always as training                                              |
+| State    | streak, history of days, statistics, unfinished board                                                        |
+| Look     | light and dark theme (sun or moon icon), PL and EN, the Logiclet logo and `<JYN/>` with a link to jyn.com.pl |
+| PWA      | installation and offline play                                                                                |
 
-Poza MVP: konta, ranking, powiadomienia, inne rozmiary plansz, edytor.
+Outside the MVP: accounts, ranking, notifications, other board sizes, an editor.
 
-## Zasady gry
+## Game rules
 
-- Dzień liczy się według lokalnej daty gracza. Plansza zmienia się o jego północy, a wszyscy z tą samą datą mają tę samą planszę.
-- Plansza zaczęta przed północą zostaje planszą swojego dnia, także gdy gracz skończy po północy. Liczy się wtedy do dnia, w którym ją zaczął.
-- Serię podtrzymuje ukończenie jednej z dwóch dzisiejszych łamigłówek. Podpowiedzi jej nie przerywają, ale widać je w wyniku.
-- Pierwsze ukończenie dnia jest ostateczne. Archiwum nigdy nie zmienia serii.
-- Cofnięcie oddaje kroki całego ostatniego ruchu, a ich liczbę widać w wyniku. „Od nowa” zeruje kroki, ale nie czas, i samo da się cofnąć, więc przypadkowe R nic nie psuje.
-- Czas rusza od pierwszego ruchu i stoi, gdy karta jest w tle.
-- Przesunięcie palcem prowadzi pionek do najbliższego rozwidlenia, klucza albo ściany.
+- The day follows the player's local date. The board changes at their midnight, and everyone with the same date has the same board.
+- A board started before midnight stays the board of its day, even when it is finished after midnight. It counts for the day it was started.
+- Finishing either of today's two puzzles keeps the streak. Hints do not break it, but the result shows them.
+- The first finish of the day is final. The archive never changes the streak.
+- Undo gives back all steps of the last move, and the result shows how many times it was used. Restart clears the steps but not the time, and it can be undone, so an accidental R does no harm.
+- The clock starts with the first move and stops while the tab is in the background.
+- A swipe takes the marker to the nearest junction, key or wall.
 
-## Udostępniany wynik
+## Shared result
 
 ```
-Logiclet 26.12.2026, labirynt
+Logiclet 26/12/2026, maze
 🔑🟩 🔑🟩 🔑🟨 🚪🟩
-43/41, 1:42, bez podpowiedzi
+43/41, 1:42, no hints
 logiclet.jyn.com.pl
 ```
 
-Kolor to odcinek trasy: 🟩 bez nadkładania, 🟨 do 4 kroków więcej, 🟥 ponad 4. W nonogramie jedno pole to jeden wiersz: 🟦 bez poprawek, 🟨 z poprawką. Wynik nie zdradza kierunków, kolejności kluczy ani obrazka.
+A colour stands for one leg of the route: 🟩 no detour, 🟨 up to 4 extra steps, 🟥 more than 4. In the nonogram one square is one row: 🟦 no corrections, 🟨 corrected. The result reveals neither the directions, nor the order of the keys, nor the picture.
 
-## Uczciwość plansz
+## Fair boards
 
-Generator z prototypu losuje planszę z ziarna `v1:maze:2026-12-26:<próba>` i odrzuca kandydatów, aż któryś spełni warunki.
+The generator draws a board from the seed `v1:maze:2026-12-26:<attempt>` and rejects candidates until one meets the conditions.
 
-Labirynt:
+Maze:
 
-- najkrótsza droga ma 36-64 kroki
-- start, wyjście i klucze dzieli co najmniej 5 kroków
-- chodzenie zawsze do najbliższego klucza jest o co najmniej 4 kroki dłuższe od najlepszej trasy, więc trzeba pomyśleć nad kolejnością
-- ślepe zaułki są częściowo otwarte, więc istnieje więcej niż jedna droga
+- the shortest route takes 36-64 steps
+- the start, the exit and the keys are at least 5 steps apart
+- always heading for the nearest key is at least 4 steps longer than the best route, so the order needs some thought
+- some dead ends are opened, so there is more than one way
 
-Nonogram: 42-68 zamalowanych pól, żadnej pustej linii i pełne rozwiązanie samą dedukcją linia po linii. To gwarantuje jedno rozwiązanie i brak zgadywania.
+Nonogram: 42-68 filled squares, no empty line and a full solution by deduction line by line. This guarantees a single solution and no guessing.
 
-Pomiar na 1000 kolejnych dni od 26.12.2026 (Node 22, środowisko testowe, nie telefon):
+Measured on 1000 days in a row from 26 December 2026 (Node 22, a test environment, not a phone):
 
-|                            | Labirynt       | Nonogram      |
-| -------------------------- | -------------- | ------------- |
-| Różne plansze              | 1000 z 1000    | 1000 z 1000   |
-| Próby, mediana / najwięcej | 11 / 125       | 1 / 11        |
-| Czas, mediana / najdłużej  | 1,8 ms / 28 ms | 0,1 ms / 4 ms |
-| Najkrótsza droga, mediana  | 51 kroków      |               |
+|                        | Maze           | Nonogram      |
+| ---------------------- | -------------- | ------------- |
+| Different boards       | 1000 of 1000   | 1000 of 1000  |
+| Attempts, median / max | 11 / 125       | 1 / 11        |
+| Time, median / max     | 1.8 ms / 28 ms | 0.1 ms / 4 ms |
+| Shortest route, median | 51 steps       |               |
 
-Bez filtrów 73% losowych labiryntów przechodzi się najlepiej, idąc po prostu do najbliższego klucza, a 18% nonogramów o właściwej liczbie pól wymaga zgadywania.
+Without the filters, simply heading for the nearest key is the best plan in 73% of random mazes, and 18% of nonograms with the right number of squares need a guess.
 
-Znane ograniczenie: nonogramy są abstrakcyjne, nie przedstawiają rozpoznawalnych obrazków. Na MVP wystarczy. Później można dodać pulę ręcznych obrazków wybieranych według daty.
+Known limitation: the nonograms are abstract and do not show recognisable pictures. That is enough for the MVP. A pool of hand-made pictures chosen by date can be added later.
 
-## Architektura
+## Architecture
 
-Stack jak w `jyn-comparison`: Vite, React 19, TypeScript, SCSS Modules, Vitest, oxlint, Prettier. Bez biblioteki stanu, wystarczy reducer. Kod bez komentarzy, a konieczne po angielsku.
+The same stack as `jyn-comparison`: Vite, React 19, TypeScript, SCSS Modules, Vitest, oxlint, Prettier. No state library, a reducer is enough. Code without comments, and the necessary ones in English.
 
 ```
 src/
-  engine/       losowanie, labirynt, nonogram      czysty TypeScript, bez Reacta i zegara
-  game/         zasady obu gier, sesja, wynik      ruchy, dzień i trening, tekst do skopiowania
-  storage/      zapis                              localStorage z numerem wersji i kontrolą danych
-  days/         daty, archiwum, seria              arytmetyka dni
-  components/   plansze, przyciski, wynik, okna
+  engine/       randomness, maze, nonogram         plain TypeScript, no React and no clock
+  game/         rules of both games, session       moves, daily and training, text to copy
+  storage/      save                               localStorage with a version number and data checks
+  days/         dates, archive, streak             day arithmetic
+  components/   boards, buttons, result, windows
   hooks/        useSession, useKeyboard, useTheme, useLanguage, useLetters
   i18n/         pl, en
   styles/
 ```
 
-Decyzje:
+Decisions:
 
-- **localStorage zamiast IndexedDB.** Dzień z obiema grami to około 200 bajtów, więc rok zajmuje mniej niż 100 KB. IndexedDB dołożyłoby asynchroniczność bez zysku.
-- **Wersja generatora w ziarnie.** Po premierze każda zmiana generatora zmieniłaby stare plansze. Nowy algorytm dostaje `v2` i datę startu, a starsze dni zostają przy `v1`.
-- **Seria liczona z historii**, a nie trzymana jako licznik. Nie rozjedzie się i łatwo ją przetestować.
-- **Zegar bez fortecy.** Przyszłych dni nie da się otworzyć w interfejsie, wynik dzienny zapisuje się raz i osobno od treningu. Cofanie daty w systemie nie jest blokowane.
-- **Motyw pod kluczem `jyn-theme`**, jak w pozostałych aplikacjach. Język domyślnie z przeglądarki.
+- **localStorage instead of IndexedDB.** A day with both games takes about 200 bytes, so a year takes less than 100 KB. IndexedDB would add asynchronous code for no gain.
+- **Generator version in the seed.** After release, any change to the generator would change old boards. A new algorithm gets `v2` and a start date, and earlier days stay with `v1`.
+- **The streak is computed from history**, not kept as a counter. It cannot drift and is easy to test.
+- **No fortress around the clock.** Future days cannot be opened in the interface, and the daily result is saved once and separately from training. Turning back the system date is not blocked.
+- **The theme uses the `jyn-theme` key**, like the other apps. The default language comes from the browser.
 
-Zapis:
+Save format:
 
 ```ts
 type Save = {
@@ -104,50 +104,50 @@ type Save = {
 }
 ```
 
-## Dostępność
+## Accessibility
 
-- Pełna gra z klawiatury, widoczny fokus, brak informacji podanej wyłącznie kolorem
-- Czytnik ekranu dostaje po każdym ruchu pozycję, otwarte kierunki i liczbę kluczy, w nonogramie wskazówki wiersza i kolumny
-- Skróty literowe da się wyłączyć w „Jak grać” (WCAG 2.1.4)
-- Przyciski mają 44 px wysokości, w nagłówku na telefonie część ma 34-40 px szerokości. Pola nonogramu na telefonie 390 px mają 28 px: mniej niż 44, ale powyżej minimum 24 px z WCAG 2.2
-- `prefers-reduced-motion` wyłącza animacje
+- The whole game works from the keyboard, focus is visible, nothing is conveyed by colour alone
+- After each move a screen reader gets the position, the open directions and the number of keys, and in the nonogram the clues of the row and column
+- Letter shortcuts can be turned off in "How to play" (WCAG 2.1.4)
+- Buttons are 44 px high, and some in the phone header are 34-40 px wide. Nonogram squares on a 390 px phone are 28 px: less than 44, but above the 24 px minimum of WCAG 2.2
+- `prefers-reduced-motion` turns animations off
 
-## Układ
+## Layout
 
-|              | Mocna strona                                                                               | Koszt                                                      |
-| ------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
-| A, Zeszyt    | jeden ekran bez rozpraszaczy, najbardziej własny charakter                                 | archiwum i seria są o jedno kliknięcie dalej               |
-| B, Panel     | wszystko widać od razu, największa plansza na komputerze, przyciski kierunków na telefonie | najwięcej elementów, najbliżej zwykłego panelu             |
-| C, Taśma dni | archiwum samo zachęca do kolejnej planszy                                                  | na telefonie mniejsza plansza, sąsiednie dni ledwo wystają |
+|                 | Strength                                                                                  | Cost                                                      |
+| --------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| A, Notebook     | one screen without distractions, the most character of its own                            | the archive and streak are one click away                 |
+| B, Panel        | everything visible at once, the largest board on a computer, direction buttons on a phone | the most elements, the closest to an ordinary dashboard   |
+| C, Tape of days | the archive itself invites you to the next board                                          | a smaller board on a phone, neighbouring days barely show |
 
-**Wybrany: A** (26.12.2026). Najlepiej spełnia założenie „jeden główny ekran bez rozpraszaczy”, a kartka w kratkę daje aplikacji własną twarz obok Sapera i Kółka i krzyżyka. Z B przeszły przyciski kierunków na telefonie.
+**Chosen: A** (26 December 2026). It fits the idea of one main screen without distractions best, and squared paper gives the app a face of its own next to Minesweeper and Tic-tac-toe. The direction buttons on a phone come from B.
 
-## Etapy
+## Stages
 
-Każdy etap kończy się działającą całością. Silnik i zasady powstają od testów.
+Each stage ends with something that works. The engine and the rules are covered by tests.
 
-Etapy 1-7 są gotowe. Zostało z nich ręczne sprawdzenie na prawdziwym iPhonie i z czytnikiem ekranu.
+Stages 1-7 are done. What remains is a manual check on a real iPhone and with a screen reader.
 
-1. **Szkielet.** Projekt, tokeny, czcionka, motyw, PL/EN, nagłówek z oboma logo, favicon. Gotowe, gdy build, lint i testy przechodzą, a odświeżenie nie miga złym motywem.
-2. **Silnik labiryntu.** Losowanie, generator, najkrótsza trasa, filtry. Testy: 1000 dni spełnia warunki, zapisane plansze wzorcowe dla kilku dat pilnują, że `v1` się nie zmienia.
-3. **Gra w labirynt.** Reducer, plansza, klawiatura, gesty, cofanie, podpowiedź, ekran wyniku. Gotowe, gdy da się przejść planszę samą klawiaturą i samym dotykiem.
-4. **Dni i zapis.** Dzisiejsza plansza, seria, historia, statystyki, wznowienie. Testy: północ przy otwartej karcie, zmiana czasu, koniec roku, uszkodzony lub zablokowany localStorage.
-5. **Archiwum i udostępnianie.** Wczorajsza, losowa, kalendarz, trening, kopiowanie. Test: trening nie zmienia serii.
-6. **Nonogram.** Generator z sprawdzaniem logiką, plansza, malowanie przeciąganiem, krzyżyki. Korzysta z gotowego zapisu, archiwum i udostępniania.
-7. **PWA i szlif.** Manifest, ikony, offline, czytnik ekranu, Lighthouse, Safari na iPhonie.
-8. **Publikacja, osobna decyzja.** Repo `jyn-logiclet`, GitHub Pages z testami w CI, subdomena, wpis i zrzuty w `jyn-webpage` w kategorii „Gry i zabawa”.
+1. **Skeleton.** Project, tokens, font, theme, PL/EN, header with both logos, favicon. Done when the build, lint and tests pass and a reload does not flash the wrong theme.
+2. **Maze engine.** Randomness, generator, shortest route, filters. Tests: 1000 days meet the conditions, and saved reference boards for a few dates make sure `v1` does not change.
+3. **Maze game.** Reducer, board, keyboard, gestures, undo, hint, result screen. Done when a board can be finished with the keyboard alone and with touch alone.
+4. **Days and saving.** Today's board, streak, history, statistics, resuming. Tests: midnight with an open tab, clock changes, the end of the year, damaged or blocked localStorage.
+5. **Archive and sharing.** Yesterday's board, a random one, calendar, training, copying. Test: training does not change the streak.
+6. **Nonogram.** Generator with a logic check, board, painting by dragging, crosses. It uses the existing saving, archive and sharing.
+7. **PWA and polish.** Manifest, icons, offline, screen reader, Lighthouse, Safari on an iPhone.
+8. **Publication.** GitHub Pages with tests in CI, subdomain, an entry with screenshots in `jyn-webpage` in the games category.
 
-## Ryzyka
+## Risks
 
-| Ryzyko                                                | Odpowiedź                                                             |
-| ----------------------------------------------------- | --------------------------------------------------------------------- |
-| Zmiana generatora psuje archiwum                      | wersja w ziarnie i plansze wzorcowe w testach                         |
-| Service worker trzyma starą wersję                    | aktualizacja przy następnym otwarciu, bez przeładowania w trakcie gry |
-| Przesuwanie po planszy koliduje z przewijaniem strony | gest przechwytuje tylko plansza, margines strony nadal przewija       |
-| Safari czyści dane po dłuższej nieobecności           | instalacja jako PWA to ogranicza, a brak zapisu nie psuje gry         |
+| Risk                                       | Answer                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| A generator change breaks the archive      | a version in the seed and reference boards in tests                         |
+| The service worker keeps an old version    | the update waits for the next opening, no reload in the middle of a game    |
+| Swiping the board clashes with page scroll | only the board captures the gesture, the page margin still scrolls          |
+| Safari clears data after a long absence    | installing as a PWA limits this, and a missing save does not break the game |
 
-## Dalej
+## Next
 
-Na telefonie pod labiryntem są przyciski kierunków z układu B, po jednym kroku. Przesuwanie palcem działa nadal. Na komputerze przycisków nie widać.
+On touch screens there are direction buttons below the maze, one step at a time. Swiping still works. The buttons are hidden on a computer.
 
-Do rozważenia po premierze: pula rozpoznawalnych obrazków zamiast abstrakcyjnych nonogramów.
+To consider after release: a pool of recognisable pictures instead of abstract nonograms.
