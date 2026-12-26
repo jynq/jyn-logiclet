@@ -110,11 +110,11 @@ describe('nonogram game', () => {
 describe('shared text', () => {
   it('describes a perfect maze without the route', () => {
     const game = { ...follow(newMazeGame(maze), best), seconds: 102 }
-    expect(shareText({ language: 'pl', day: DAY, training: false, maze, game })).toBe(
+    expect(shareText({ language: 'en', day: DAY, training: false, maze, game })).toBe(
       [
-        'Logiclet 26.12.2026, labirynt',
+        'Logiclet 26/12/2026, maze',
         '🔑🟩 🔑🟩 🔑🟩 🚪🟩',
-        `${maze.shortest}/${maze.shortest}, 1:42, bez podpowiedzi`,
+        `${maze.shortest}/${maze.shortest}, 1:42, no hints`,
         'logiclet.jyn.com.pl',
       ].join('\n'),
     )

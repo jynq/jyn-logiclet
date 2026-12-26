@@ -15,4 +15,4 @@ npm run build
 - Results, the streak and an unfinished board stay in the browser. The app works offline.
 - Boards from the archive are training and never change the streak.
 
-The plan is in [docs/PLAN.md](docs/PLAN.md) and the design prototype in [prototype](prototype/README.md), both in Polish.
+The plan is in [docs/PLAN.md](docs/PLAN.md) and the design prototype in [prototype](prototype/README.md).

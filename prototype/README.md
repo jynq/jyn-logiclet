@@ -1,14 +1,14 @@
-# Logiclet: prototyp
+# Logiclet: prototype
 
-Kod do wglądu, nie wchodzi do aplikacji. Wybrany został układ A. Odpowiada na pytanie: jak ma wyglądać ekran codziennej łamigłówki?
+Code for reference, not part of the app. Layout A was chosen. It answers one question: what should the daily puzzle screen look like?
 
-Trzy układy na jednej stronie, przełączane żółtym paskiem na dole albo przez `?variant=A`, `B` lub `C`.
+Three layouts on one page, switched with the yellow bar at the bottom or with `?variant=A`, `B` or `C`.
 
-- A, Zeszyt: jedna kolumna na kartce w kratkę, linie kartki pokrywają się z planszą, reszta w oknie „Archiwum i seria”
-- B, Panel: duża plansza, obok kalendarz, wyniki i skróty, na telefonie przyciski kierunków pod kciukiem
-- C, Taśma dni: archiwum jest nawigacją, minione plansze leżą obok dzisiejszej
+- A, Notebook: a single column on squared paper whose lines match the board, everything else in the "Archive and streak" window
+- B, Panel: a large board next to a calendar, results and shortcuts, with direction buttons under the thumb on a phone
+- C, Tape of days: the archive is the navigation, past boards lie next to today's
 
-Bez instalacji: otwórz `logiclet-prototyp.html` dwuklikiem.
+No installation needed: double-click `logiclet-prototype.html`.
 
 ```bash
 cd prototype
@@ -16,4 +16,4 @@ npm install
 npm run dev
 ```
 
-Obie gry działają naprawdę. Przycisk „Wynik” na żółtym pasku pokazuje ekran po ukończeniu bez przechodzenia planszy. Seria, statystyki i ukończone dni to dane przykładowe. Postęp znika po odświeżeniu, zapisuje się tylko motyw. Strzałki sterują grą, więc nie przełączają wariantów.
+Both games really work. The "Result" button on the yellow bar shows the finished screen without solving the board. The streak, statistics and completed days are sample data. Progress is lost on reload, only the theme is saved. The arrow keys control the game, so they do not switch layouts.
