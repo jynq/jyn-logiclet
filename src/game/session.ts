@@ -60,7 +60,7 @@ function loadDaily(day: string, results: DayResults = {}, draft: Unfinished | nu
 
 export const openSession = (save: Save, today: string): Session => ({
   today,
-  mode: 'maze',
+  mode: 'nonogram',
   dailyDay: today,
   daily: loadDaily(today, save.days[today], save.unfinished),
   training: null,

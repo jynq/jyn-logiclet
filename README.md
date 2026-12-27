@@ -1,6 +1,6 @@
 # Logiclet
 
-A daily logic puzzle: a maze with three keys or a 10×10 nonogram. The date is the seed, so everyone gets the same board
+A daily logic puzzle: a 10×10 nonogram or a maze with three keys. The date is the seed, so everyone gets the same board
 on the same day, with no server. The interface is available in Polish and English.
 
 ```bash

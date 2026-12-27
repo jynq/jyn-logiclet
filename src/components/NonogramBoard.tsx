@@ -1,9 +1,13 @@
-import { useRef, type PointerEvent } from 'react'
+import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { SIZE, columnOf, rowOf } from '../engine/grid'
 import { CROSSED, EMPTY, FILLED, columnCells, rowCells, runsOf, type Cell, type Nonogram } from '../engine/nonogram'
 import type { NonogramAction, NonogramGame } from '../game/nonogram-game'
 import { useLanguage } from '../hooks/useLanguage'
 import styles from './NonogramBoard.module.scss'
+
+const CLUE_LINE = 0.59
+const clueUnits = (columns: number[][]) =>
+  Math.ceil((Math.max(...columns.map((runs) => runs.length)) * CLUE_LINE + 0.15) * 2) / 2
 
 function cellUnder(event: PointerEvent) {
   const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-cell]')
@@ -70,6 +74,7 @@ export function NonogramBoard({ nonogram, game, tool, cursor, onCursor, onAction
     <>
       <div
         className={styles.board}
+        style={{ '--clue-units': clueUnits(nonogram.columns) } as CSSProperties}
         role="application"
         aria-label={text.board.nonogram}
         tabIndex={0}

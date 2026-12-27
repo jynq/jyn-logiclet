@@ -24,6 +24,7 @@ afterEach(() => vi.useRealTimers())
 it('plays the daily maze with the keyboard, copies the result and starts a streak', async () => {
   const user = userEvent.setup()
   render(<App />)
+  await user.click(screen.getByRole('button', { name: 'Maze' }))
   await user.keyboard(
     route
       .slice(1)
@@ -50,6 +51,7 @@ it('fills a nonogram square from the keyboard and undoes it', async () => {
 it('shows the seed of the current board in help and can turn letter shortcuts off', async () => {
   const user = userEvent.setup()
   const { container } = render(<App />)
+  await user.click(screen.getByRole('button', { name: 'Maze' }))
   await user.click(screen.getByRole('button', { name: 'How to play' }))
   expect(screen.getByText(maze.seed)).toBeInTheDocument()
   await user.click(screen.getByRole('checkbox', { name: 'Letter shortcuts' }))
@@ -85,6 +87,7 @@ it('switches the language and the author link', async () => {
 it('takes one step with a direction button', async () => {
   const user = userEvent.setup()
   render(<App />)
+  await user.click(screen.getByRole('button', { name: 'Maze' }))
   const names = { '{ArrowUp}': 'Up', '{ArrowRight}': 'Right', '{ArrowDown}': 'Down', '{ArrowLeft}': 'Left' }
   await user.click(screen.getByRole('button', { name: names[keyFor(route[0], route[1])] }))
   expect(screen.getByText(/^1 step, keys 0\/3/)).toBeInTheDocument()

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "A daily logic puzzle: a maze with three keys or a 10×10 nonogram, the same board for everyone.",
+  "description": "A daily logic puzzle: a 10×10 nonogram or a maze with three keys, the same board for everyone.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

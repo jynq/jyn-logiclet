@@ -22,7 +22,7 @@ import { useSession } from './hooks/useSession'
 import { formatDay, formatTime } from './i18n/format'
 import styles from './App.module.scss'
 
-const MODES: Mode[] = ['maze', 'nonogram']
+const MODES: Mode[] = ['nonogram', 'maze']
 
 export function App() {
   const { language, text } = useLanguage()
