@@ -1,8 +1,11 @@
 .board {
   position: relative;
   display: grid;
-  grid-template: calc(var(--unit) * 3) calc(var(--unit) * 10) / calc(var(--unit) * 3) calc(var(--unit) * 10);
-  font-size: calc(var(--unit) * 0.5);
+  grid-template: calc(var(--unit) * var(--clue-units)) calc(var(--unit) * 10) / calc(var(--unit) * 3) calc(
+      var(--unit) * 10
+    );
+  background: var(--color-bg);
+  font-size: calc(var(--unit) * 0.52);
   line-height: 1.12;
   font-variant-numeric: tabular-nums;
   touch-action: none;
@@ -52,7 +55,7 @@
 
   div {
     position: relative;
-    box-shadow: inset -1px -1px 0 var(--color-border);
+    box-shadow: inset -1px -1px 0 var(--color-cell);
     cursor: pointer;
 
     &:nth-child(10n + 5) {

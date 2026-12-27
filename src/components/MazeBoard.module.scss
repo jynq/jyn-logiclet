@@ -2,6 +2,7 @@
   position: relative;
   width: calc(var(--unit) * 10);
   height: calc(var(--unit) * 10);
+  background: var(--color-bg);
   cursor: pointer;
   touch-action: none;
   user-select: none;

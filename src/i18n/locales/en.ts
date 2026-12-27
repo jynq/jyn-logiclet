@@ -6,7 +6,7 @@ const steps = (count: number) => plural('en', count, { one: 'step', other: 'step
 export const en: Messages = {
   meta: {
     title: 'Logiclet: a daily puzzle',
-    description: 'A daily maze and nonogram. The same board for everyone, a new one every day.',
+    description: 'A daily nonogram and maze. The same board for everyone, a new one every day.',
   },
   home: "JYN, author's website",
   homeUrl: 'https://jyn.com.pl/en/',

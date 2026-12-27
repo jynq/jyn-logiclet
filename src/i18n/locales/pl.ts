@@ -5,7 +5,7 @@ const steps = (count: number) => plural('pl', count, { one: 'krok', few: 'kroki'
 export const pl = {
   meta: {
     title: 'Logiclet: codzienna łamigłówka',
-    description: 'Codzienny labirynt i nonogram. Ta sama plansza dla wszystkich, nowa każdego dnia.',
+    description: 'Codzienny nonogram i labirynt. Ta sama plansza dla wszystkich, nowa każdego dnia.',
   },
   home: 'JYN, strona autora',
   homeUrl: 'https://jyn.com.pl',
