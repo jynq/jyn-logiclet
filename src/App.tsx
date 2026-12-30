@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { version } from '../package.json'
 import { Actions } from './components/Actions'
 import { ArchiveDialog } from './components/ArchiveDialog'
 import { Button } from './components/Button'
@@ -22,6 +23,7 @@ import { useSession } from './hooks/useSession'
 import { formatDay, formatTime } from './i18n/format'
 import styles from './App.module.scss'
 
+const YEAR = new Date().getFullYear()
 const MODES: Mode[] = ['nonogram', 'maze']
 
 export function App() {
@@ -167,6 +169,9 @@ export function App() {
           </div>
         )}
       </main>
+      <footer className={styles.rights}>
+        © {YEAR} Łukasz Filip Jyn. {text.rights} v{version}
+      </footer>
       {dialog === 'archive' && (
         <ArchiveDialog
           today={session.today}

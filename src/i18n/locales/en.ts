@@ -9,6 +9,7 @@ export const en: Messages = {
     description: 'A daily nonogram and maze. The same board for everyone, a new one every day.',
   },
   home: "JYN, author's website",
+  rights: 'All rights reserved.',
   homeUrl: 'https://jyn.com.pl/en/',
   language: 'Language',
   toLight: 'Switch to light theme',

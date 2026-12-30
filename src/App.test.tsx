@@ -80,7 +80,7 @@ it('switches the language and the author link', async () => {
   expect(screen.getByRole('link')).toHaveAttribute('href', 'https://jyn.com.pl/en/')
   await user.click(screen.getByRole('button', { name: 'PL' }))
   expect(screen.getByRole('button', { name: messages.pl.help.open })).toBeInTheDocument()
-  expect(screen.getByRole('link')).toHaveAttribute('href', 'https://jyn.com.pl')
+  expect(screen.getByRole('link')).toHaveAttribute('href', 'https://jyn.com.pl/')
   expect(document.documentElement.lang).toBe('pl')
 })
 
