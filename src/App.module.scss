@@ -34,7 +34,8 @@
 
 .title,
 .foot,
-.today {
+.today,
+.rights {
   position: relative;
   z-index: 1;
 }
@@ -114,6 +115,14 @@
       min-height: 3em;
     }
   }
+}
+
+.rights {
+  margin-top: 2rem;
+  padding-inline: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
 }
 
 .controls {
