@@ -16,7 +16,7 @@
   --color-exit: #047857;
   --color-exit-soft: #d3f3e5;
 
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :root[data-theme='dark'] {
@@ -35,5 +35,5 @@
   --color-exit: #34d399;
   --color-exit-soft: #12392f;
 
-  color-scheme: dark;
+  color-scheme: only dark;
 }
